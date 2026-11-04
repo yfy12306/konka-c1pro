@@ -101,6 +101,10 @@ class H(BaseHTTPRequestHandler):
                 self.wfile.flush()
                 time.sleep(0.2)
             self.wfile.write(b"0\r\n\r\n")
+        elif p == "/t":
+            self._json({"urls": [{"name": "①C1Pro定制·采集站(无jar·最稳)",
+                                  "url": "http://127.0.0.1:%d/tvbox-cms.json" % self.server.server_port}],
+                        "version": "c1pro-1.0-20261104"})
         elif p == "/tvbox.json":
             self._json({"urls": [
                 {"name": "①C1Pro定制·采集站(无jar·最稳)",
@@ -165,6 +169,27 @@ class H(BaseHTTPRequestHandler):
                                    " | 读回: mode=opportunistic specifier= | OK" if off else
                                    "API: private_dns_mode=hostname private_dns_specifier=%s"
                                    " | 读回: mode=hostname specifier=%s | OK" % (host, host))})
+        elif p == "/fongmi/push":
+            form = urllib.parse.parse_qs(body.decode("utf-8", "replace"))
+            cand = form.get("type") or []
+            if not cand:
+                v = qs(q).get("type")
+                cand = [v] if isinstance(v, str) else (v or [])
+            typeIt = cand[0] in ("1", "true") if cand else False
+            self._json({"configUrl": "http://127.0.0.1:%d/tvbox.json" % self.server.server_port,
+                        "shortUrl": "http://127.0.0.1:%d/t" % self.server.server_port,
+                        "configVersion": "c1pro-1.0-20261104",
+                        "clipboardSet": True,
+                        "typedIntoFocusedField": typeIt,
+                        "writtenFiles": ["/storage/9051-1EAB/Android/data/com.c1pro.key/files/tvbox.json"],
+                        "steps": "① 打开 FongMi → 设置 → 配置地址 …"})
+        elif p == "/home":
+            self._json({"currentHome": "com.yiui.home/.MainActivity",
+                        "candidates": "com.yiui.home/.MainActivity\ncom.gathin.tvhome/.MainActivity",
+                        "target": "com.gathin.tvhome",
+                        "setHomeExec": "Success", "setHomeLikelyOk": True,
+                        "homeAfter": "com.yiui.home/.MainActivity", "ok": False,
+                        "note": "set-home-activity 未生效（国产固件常见），三条出路…"})
         elif p == "/hdmi":
             self._json({"ok": True, "used": "content://android.media.tv/passthrough/"
                                             "com.rockchip.tvinput%2F.services.Hdmi1InputService/HW1",

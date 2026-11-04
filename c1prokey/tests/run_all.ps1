@@ -61,7 +61,8 @@ foreach ($c in @('discover','scan','usbrelay','caps','stage','verdict','summary'
                  'install','open','activity','reboot','setprop','settings_put','screen_on',
                  'screen_auth','logcat','dumpsys','file','ota_verify','ota_install','backup',
                  'report_save','shutdown','watch','partitions','firmware','ports','props','packages',
-                 'dns','hdmi','tvbox','adb_restore_props','packages_json','installresults','sections')) {
+                 'dns','hdmi','tvbox','adb_restore_props','packages_json','installresults','sections',
+                 'player_push','home')) {
     Check "子命令 $c" ($h -match [regex]::Escape($c)) ""
 }
 
@@ -89,6 +90,14 @@ $r = python "$Root\agent.py" @A dns 2>&1 | Out-String
 Check "POST /dns 去广告 DNS 主机名完整传递" ($r -match 'dns\.adguard-dns\.com' -and $r -match 'private_dns_mode=hostname') $r
 $r = python "$Root\agent.py" @A hdmi 2>&1 | Out-String
 Check "POST /hdmi 切 HDMI 输入" ($r -match 'hdmi|ok') $r
+$r = python "$Root\agent.py" @A player_push 2>&1 | Out-String
+Check "POST /fongmi/push 剪贴板+落盘" (($r -match 'clipboardSet') -and ($r -match 'tvbox\.json')) $r
+$r = python "$Root\agent.py" @A player_push --type 2>&1 | Out-String
+Check "POST /fongmi/push?type=1 辅助服务直接填" ($r -match '"typedIntoFocusedField": true') $r
+$r = python "$Root\agent.py" @A home 2>&1 | Out-String
+Check "POST /home 回读确认（Success 但未生效要如实报 ok=false）" (($r -match '"ok": false') -and ($r -match 'homeAfter')) $r
+$r = python "$Root\agent.py" @A tvbox 2>&1 | Out-String
+Check "GET /t 极短别名可用" ($r -match 'urls') $r
 Remove-Item "$Root\tests\shot.png" -Force -EA SilentlyContinue
 $r = python "$Root\agent.py" @A screenshot -o "$Root\tests\shot.png" 2>&1 | Out-String
 $png = "$Root\tests\shot.png"

@@ -10,6 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
@@ -126,6 +127,164 @@ public final class Ops {
 
     /** 默认去广告 DoT 主机名（AdGuard Public DNS）。 */
     public static final String DEFAULT_AD_DNS = "dns.adguard-dns.com";
+
+    /**
+     * 把 TVBox/FongMi 的配置地址送进播放器。
+     *
+     * <p>为什么需要这个：投影仪只有遥控器，逐字敲 {@code http://127.0.0.1:8787/tvbox.json}
+     * 极其痛苦，而且敲错一个字符就加载失败。三条路一起给：
+     * <ol>
+     *   <li>写进系统剪贴板 → 在输入框长按/按菜单选「粘贴」</li>
+     *   <li>辅助服务 {@code ACTION_SET_TEXT} 直接填进当前焦点输入框（最省事，需先点进配置输入框）</li>
+     *   <li>把配置 JSON 本体写到 U 盘 → 播放器若支持本地文件导入就能直接选</li>
+     * </ol>
+     * 另外提供极短别名 {@code /t}，真要手敲也只有 17 个字符。
+     */
+    public static JSONObject pushPlayerConfig(Context ctx, boolean typeIt) {
+        JSONObject o = new JSONObject();
+        String url = TvBox.configUrl();
+        String shortUrl = "http://127.0.0.1:" + App.httpPort + "/t";
+        Recon.put(o, "configUrl", url);
+        Recon.put(o, "shortUrl", shortUrl);
+        Recon.put(o, "configVersion", TvBox.CONFIG_VERSION);
+
+        // 1) 剪贴板
+        boolean clip = false;
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                    ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("c1pro-tvbox", url));
+                clip = true;
+            }
+        } catch (Throwable t) {
+            Recon.put(o, "clipboardError", String.valueOf(t));
+        }
+        Recon.put(o, "clipboardSet", clip);
+
+        // 2) 辅助服务直接填进焦点输入框
+        boolean typed = false;
+        if (typeIt) {
+            if (KeyAccessibility.instance != null) {
+                typed = KeyAccessibility.instance.inputText(url);
+                Recon.put(o, "typedIntoFocusedField", typed);
+                if (!typed) {
+                    Recon.put(o, "typeHint", "ACTION_SET_TEXT 失败：确认光标已经在配置输入框里"
+                            + "（先在播放器里点进「配置地址」输入框，再调本接口）");
+                }
+            } else {
+                Recon.put(o, "typedIntoFocusedField", false);
+                Recon.put(o, "typeHint", "辅助服务未连接。先 POST /a11y/enable（需 WRITE_SECURE_SETTINGS），"
+                        + "或在系统设置→无障碍里手动开启 C1Pro Key");
+            }
+        }
+
+        // 3) 配置本体写到所有可写目录（含 U 盘），供支持本地导入的播放器直接选
+        org.json.JSONArray files = new org.json.JSONArray();
+        try {
+            String body = TvBox.multiConfig(ctx);
+            for (File d : ReportWriter.writableDirs(ctx)) {
+                File f = new File(d, "tvbox.json");
+                if (ReportWriter.writeText(f, body)) files.put(f.getAbsolutePath());
+            }
+            String cms = TvBox.cmsConfig(ctx);
+            for (File d : ReportWriter.writableDirs(ctx)) {
+                File f = new File(d, "tvbox-cms.json");
+                if (ReportWriter.writeText(f, cms)) files.put(f.getAbsolutePath());
+            }
+        } catch (Throwable t) {
+            Recon.put(o, "fileError", String.valueOf(t));
+        }
+        Recon.put(o, "writtenFiles", files);
+
+        Recon.put(o, "steps", "① 打开 FongMi（图标名「影视」）→ 设置 → 配置地址\n"
+                + "② 三选一：\n"
+                + "   a) 光标在输入框里时调 POST /fongmi/push?type=1 —— 辅助服务直接把地址填进去（最省事）\n"
+                + "   b) 在输入框长按/按菜单选「粘贴」—— 地址已在剪贴板\n"
+                + "   c) 手敲短地址 " + shortUrl + "（17 个字符）\n"
+                + "③ 确定 → 首页应出现「暴風/非凡/量子」等源\n"
+                + "④ 若播放器支持本地文件导入，也可直接选 U 盘里的 tvbox.json（路径见 writtenFiles）");
+        Report.log("推送播放器配置: " + url + " 剪贴板=" + clip + " 已填入=" + typed
+                + " 落盘=" + files.length() + " 个");
+        return o;
+    }
+
+    /**
+     * 默认桌面（HOME）管理。
+     *
+     * <p>换桌面这一步最容易翻车，所以把三件事一次做完并如实报告：
+     * ① 列出所有 HOME 候选（含优先级）② 试 {@code cmd package set-home-activity}
+     * ③ 拉起系统桌面选择器让人工兜底。
+     *
+     * <p>注意 {@code cmd package set-home-activity} 需要 shell uid，本 APK 以 app uid 跑
+     * **大概率会被拒** —— 那就如实报告失败并给出人工路径，不假装成功。
+     * 上游 cleanyourtv 在两台 Android 9 投影仪上都记录过：该命令**打印 Success 但 HOME 仍指原厂桌面**，
+     * 所以成功后还要回读确认。
+     */
+    public static JSONObject homeManage(Context ctx, String wantPkg) {
+        JSONObject o = new JSONObject();
+        // ① 当前 HOME 是谁
+        String current = "";
+        try {
+            android.content.Intent q = new android.content.Intent(android.content.Intent.ACTION_MAIN);
+            q.addCategory(android.content.Intent.CATEGORY_HOME);
+            android.content.pm.ResolveInfo ri = ctx.getPackageManager().resolveActivity(q, 0);
+            if (ri != null && ri.activityInfo != null) {
+                current = ri.activityInfo.packageName + "/" + ri.activityInfo.name;
+            }
+        } catch (Throwable t) {
+            Recon.put(o, "resolveError", String.valueOf(t));
+        }
+        Recon.put(o, "currentHome", current);
+
+        // ② 所有 HOME 候选（用 exec 拿优先级，app uid 也能跑 query-activities）
+        Shell.Res q = Shell.sh("cmd package query-activities --brief -a android.intent.action.MAIN "
+                + "-c android.intent.category.HOME 2>&1", 20000);
+        Recon.put(o, "candidates", q.ran ? q.out.trim() : ("exec 不可用: " + q.brief()));
+
+        String target = (wantPkg == null || wantPkg.trim().isEmpty())
+                ? "com.gathin.tvhome" : wantPkg.trim();
+        Recon.put(o, "target", target);
+
+        // ③ 试 set-home-activity（Android 9 只接受组件名，不接受裸包名）
+        Shell.Res s = Shell.sh("cmd package set-home-activity --user 0 " + target
+                + "/.MainActivity 2>&1", 20000);
+        Recon.put(o, "setHomeExec", s.brief());
+        Recon.put(o, "setHomeLikelyOk", s.ran && s.exit == 0
+                && (s.out + s.err).toLowerCase().contains("success"));
+
+        // ④ 回读确认 —— 打印 Success 不等于生效（上游两份投影仪记录都踩过）
+        String after = "";
+        try {
+            android.content.Intent q2 = new android.content.Intent(android.content.Intent.ACTION_MAIN);
+            q2.addCategory(android.content.Intent.CATEGORY_HOME);
+            android.content.pm.ResolveInfo ri2 = ctx.getPackageManager().resolveActivity(q2, 0);
+            if (ri2 != null && ri2.activityInfo != null) {
+                after = ri2.activityInfo.packageName + "/" + ri2.activityInfo.name;
+            }
+        } catch (Throwable ignored) {
+        }
+        Recon.put(o, "homeAfter", after);
+        boolean took = after.startsWith(target);
+        Recon.put(o, "ok", took);
+
+        if (took) {
+            Recon.put(o, "note", "★ HOME 已切到 " + target + "。按遥控器 Home 键验证；"
+                    + "若厂商固件有守卫（可能 force-stop 新桌面），重启后再确认一次");
+        } else {
+            Recon.put(o, "note", "set-home-activity 未生效（当前 HOME 仍是 " + after + "）。"
+                    + "国产固件常见，三条出路：\n"
+                    + "  ① 人工：POST /open?what=home 拉起系统桌面选择器，用遥控器选 " + target + "\n"
+                    + "  ② 可逆：保持原厂桌面 enabled，用 launcher 自带的 HomeKeyService（无障碍服务）"
+                    + "做窗口重定向 —— 需把它的 stock_home_redirect 改成 '" + current.split("/")[0]
+                    + "' 后重编 launcher（Wanbo T6 Max 实测有效）\n"
+                    + "  ③ 激进：POST /disable?pkg=" + current.split("/")[0] + " 禁用原厂桌面"
+                    + "（Redmi Projector Lite 实测有效，但**有黑屏风险，必须先确认 ADB 或本接口还能用**）");
+        }
+        Report.log("homeManage: current=" + current + " target=" + target
+                + " after=" + after + " ok=" + took);
+        return o;
+    }
 
     /**
      * 设置 / 关闭 Android 9+ 的 Private DNS（DoT）。传 null 或空 = 恢复自动。

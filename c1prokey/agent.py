@@ -302,6 +302,14 @@ def main():
     p.add_argument("--cms", action="store_true", help="只取主线路（纯采集站、无 spider jar 依赖）")
     p.add_argument("-o", "--output", default=argparse.SUPPRESS, help="保存到文件")
 
+    p = sub.add_parser("player_push", help="POST /fongmi/push 把配置地址送进播放器（剪贴板+辅助服务直接填+落盘U盘）")
+    p.add_argument("--type", action="store_true",
+                   help="让辅助服务用 ACTION_SET_TEXT 直接填进当前焦点输入框"
+                        "（先在播放器里点进「配置地址」输入框再调用）")
+
+    p = sub.add_parser("home", help="POST /home 默认桌面管理：列候选 + 试 set-home-activity + 回读确认")
+    p.add_argument("--pkg", default="", help="目标桌面包名，默认 com.gathin.tvhome")
+
     p = sub.add_parser("adb_enable", help="POST /adb/enable 开 ADB（异步，自动轮询结果）")
     p.add_argument("--aggressive", action="store_true",
                    help="同时跑 A7：盲写固件里所有名字像厂商开关的 persist.* 属性。"
@@ -444,6 +452,10 @@ def main():
         out(d.get(simple_get[cmd], timeout=300))
     elif cmd in simple_post:
         out(d.post(simple_post[cmd], timeout=600))
+    elif a.cmd == "player_push":
+        out(d.post("/fongmi/push", {"type": "1" if getattr(a, "type", False) else "0"}))
+    elif a.cmd == "home":
+        out(d.post("/home", {"pkg": a.pkg} if a.pkg else {}))
     elif a.cmd == "dns":
         out(d.post("/dns", {"host": a.provider}))
     elif a.cmd == "hdmi":

@@ -153,6 +153,24 @@ public final class ReportWriter {
         return writeAll(ctx);
     }
 
+    /** 写单个文件（供 Ops 推送播放器配置等场景复用）。成功返回 true。 */
+    public static boolean writeText(File f, String content) {
+        java.io.OutputStream out = null;
+        try {
+            File parent = f.getParentFile();
+            if (parent != null && !parent.exists()) parent.mkdirs();
+            out = new java.io.FileOutputStream(f);
+            out.write(content.getBytes("UTF-8"));
+            out.flush();
+            return true;
+        } catch (Throwable t) {
+            Report.logQuiet("[!] 写文件失败 " + f + ": " + t);
+            return false;
+        } finally {
+            if (out != null) try { out.close(); } catch (Throwable ignored) {}
+        }
+    }
+
     private static List<String> write(File dir, String name, String content) {
         List<String> r = new ArrayList<String>();
         File f = new File(dir, name);
@@ -431,8 +449,16 @@ public final class ReportWriter {
         sb.append("POST /hdmi[?id=HW1]     切到 HDMI 输入（TvInputFramework passthrough）。\n");
         sb.append("                      组件名由侦察探测；全失败说明本机 HDMI 是硬件直通，请用遥控器「信源」键\n");
         sb.append("GET  /tvbox.json        内置 TVBox/FongMi 多仓配置（走 loopback，不依赖任何外部主机）\n");
+        sb.append("GET  /t                 同上的**极短别名**（遥控器手敲只需 17 字符）\n");
         sb.append("GET  /tvbox-cms.json    内置主线路：纯 type=1 采集站，**不挂 spider jar**\n");
         sb.append("                      → 播放器「配置地址」填 http://127.0.0.1:").append(App.httpPort).append("/tvbox.json\n");
+        sb.append("POST /fongmi/push[?type=1]  把配置地址送进播放器：写剪贴板 + 落盘 U 盘；\n");
+        sb.append("                      type=1 时再用辅助服务 ACTION_SET_TEXT **直接填进当前焦点输入框**\n");
+        sb.append("                      （先在播放器里点进「配置地址」输入框，再调本接口 —— 省掉遥控器逐字敲）\n");
+        sb.append("POST /home[?pkg=]       默认桌面管理：列出所有 HOME 候选 + 试 set-home-activity + **回读确认**。\n");
+        sb.append("                      注意该命令需 shell uid，本 APK 以 app uid 跑大概率被拒；\n");
+        sb.append("                      且国产固件常出现「打印 Success 但 HOME 仍指原厂桌面」，所以必须看 ok 字段。\n");
+        sb.append("                      失败时返回三条出路（人工选择器 / HomeKeyService 重定向 / 禁用原厂桌面）\n");
         sb.append("POST /exec?cmd=[&su=1] 执行 shell（app uid；su=1 才用 root 再跑一遍）\n");
         sb.append("POST /setprop?key=&val=      设置系统属性（permissive 或有 su 时可成）\n");
         sb.append("POST /settings/put?ns=global|secure|system&key=&val=\n");

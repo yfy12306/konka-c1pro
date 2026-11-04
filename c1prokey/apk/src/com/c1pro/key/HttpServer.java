@@ -514,7 +514,8 @@ public final class HttpServer implements Runnable {
             // 播放器里「配置地址」填 http://127.0.0.1:<port>/tvbox.json 即可。
             // 主线路只用 type=1 采集站、不挂 spider jar —— jar 一 404 整个配置的 type=3 站点全废
             // （实测「俊佬 top98.json」的 jar 已 404，24 个站全死）。
-            if (path.equals("/tvbox.json") || path.equals("/tvbox")) {
+            if (path.equals("/tvbox.json") || path.equals("/tvbox") || path.equals("/t")) {
+                // /t 是极短别名：投影仪只有遥控器，手敲 http://127.0.0.1:8787/t 比敲全路径省事得多
                 head(out, 200, "application/json; charset=utf-8", -1, null);
                 out.write(TvBox.multiConfig(ctx).getBytes("UTF-8"));
                 return;
@@ -655,6 +656,18 @@ public final class HttpServer implements Runnable {
         // Amlogic 是 com.droidlogic.tvinput，RK 通常是厂商自己的），?id= 不传则用探测到的第一个。
         if (path.equals("/hdmi")) {
             json(out, 200, Ops.openHdmi(ctx, p.get("id")).toString(1));
+            return;
+        }
+        // ---- 把片源配置地址送进播放器（剪贴板 + 辅助服务直接填 + 落盘 U 盘）----
+        // 解决"投影仪只有遥控器、逐字敲 URL 极其痛苦且容易敲错"这个真实可用性问题。
+        if (path.equals("/fongmi/push") || path.equals("/player/push")) {
+            boolean typeIt = "1".equals(p.get("type")) || "true".equalsIgnoreCase(p.get("type"));
+            json(out, 200, Ops.pushPlayerConfig(ctx, typeIt).toString(1));
+            return;
+        }
+        // ---- 默认桌面（HOME）管理：列候选 + 试 set-home-activity + 回读确认 ----
+        if (path.equals("/home")) {
+            json(out, 200, Ops.homeManage(ctx, p.get("pkg")).toString(1));
             return;
         }
         if (path.equals("/recon")) {
