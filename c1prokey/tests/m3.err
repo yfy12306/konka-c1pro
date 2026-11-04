@@ -1,0 +1,2 @@
+[mock] "POST /dns?host=dns.adguard-dns.com HTTP/1.1" 200 -
+[mock] "POST /dns?host=off HTTP/1.1" 200 -

@@ -1,0 +1,56 @@
+[
+ {
+  "name": "暴風",
+  "api": "https://bfzyapi.com/api.php/provide/vod",
+  "ms": 1724,
+  "http": 200,
+  "total": 170522,
+  "pagecount": 8527,
+  "got": 20,
+  "titles": "华灯起 / 百家讲坛 / 全民星攻略 / 食尚玩家 / 消失的艾普尔 / 家庭关系证明书",
+  "regions": [
+   "欧美",
+   "日韩",
+   "动漫",
+   "国产",
+   "港台",
+   "网盘"
+  ],
+  "ok": true
+ },
+ {
+  "name": "量子",
+  "api": "https://cj.lziapi.com/api.php/provide/vod",
+  "ms": 7004,
+  "http": 200,
+  "total": 162332,
+  "pagecount": 8117,
+  "got": 20,
+  "titles": "鉴定 / 男子汉的旅行法in台湾 / 男子汉的旅行法in美娜多 / 走马上任 / 当家爸爸的聚会2 / 舞蹈新风暴",
+  "regions": [
+   "日韩",
+   "动漫",
+   "国产",
+   "网盘"
+  ],
+  "ok": true
+ },
+ {
+  "name": "非凡",
+  "api": "http://cj.ffzyapi.com/api.php/provide/vod",
+  "ms": 1451,
+  "http": 200,
+  "total": 98934,
+  "pagecount": 4947,
+  "got": 20,
+  "titles": "巴斯×机械 / 为了你的母亲 / 花朵盛开 / 公司职员2026 / 天是红河岸 / 谎日沉影",
+  "regions": [
+   "欧美",
+   "日韩",
+   "动漫",
+   "国产",
+   "网盘"
+  ],
+  "ok": true
+ }
+]

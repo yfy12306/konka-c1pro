@@ -1,0 +1,72 @@
+# Konka C1 Pro projector (RK3326, 32-bit, YIUI), Android 9 (SDK 28)
+# 由 gen_debloat.py 从 C1Pro Key 的 packages.json 自动生成 —— **这是候选清单，不是已验证清单**。
+# cleanyourtv 的 434 个 examples 里没有康佳/SAIER/YIUI，所以本机必须自己定。
+#
+# Apply:   TV_HOST=<投影仪IP> tools/disable.sh examples/konka-c1pro-rk3326/debloat.txt
+# Undo:    TV_HOST=<投影仪IP> tools/restore.sh examples/konka-c1pro-rk3326/debloat.txt
+# 或用 C1Pro Key（不需要在电脑上装 Python 依赖）：
+#   python agent.py --host <IP> --token <tok> disable <包名>
+#   python agent.py --host <IP> --token <tok> enable  <包名>
+#
+# 全部是 DISABLED（pm disable-user），不是卸载，restore 可一键还原。
+#
+# ── 使用步骤（重要）──
+# 1) 先只启用下面【A 类】，跑一遍，重启，确认画面/对焦/梯形校正/HDMI/Wi-Fi 都正常
+# 2) 再从【B 类】里逐个取消注释，每取消一个就重启验证一次
+# 3) 【C 类】是厂商包和未分类包，**必须人工判断**，不要整段启用
+# 4) 【D 类】是白名单，永远不要禁
+#
+# Kept on purpose（保留原因见文件末尾的白名单清单）:
+# - com.yiui.home: 原厂桌面。**保持 enabled**，靠 `cmd package set-home-activity` 或
+#   launcher 自带的 HomeKeyService(stock_home_redirect) 接管 Home —— 这条路可逆。
+#   Redmi Projector Lite(CVTE ROM) 的实测记录显示：某些国产固件会 force-stop 新桌面，
+#   那种情况下才需要禁用原厂桌面，且要先确认能重启回新桌面。
+# - 投影仪自身设置（Wi-Fi / 画面 / 对焦 / 梯形校正）：禁了就调不了机器
+# - HDMI / 信源输入服务：禁了 HDMI 没画面
+# - 固件更新与工厂/工程测试包：不启动就不占资源，且工厂菜单是 ADB 的后路之一
+# - com.c1pro.key：禁了屏幕/U盘/HTTP 三个出口全断，且无法远程恢复
+
+# ══════════ A 类：安全禁用（AOSP 通用、明确无用）══════════
+# 这一节可以直接启用。设备上实际存在 5 个。
+com.android.calculator2                        # 计算器（投影仪上用不到）
+com.android.music                              # 系统音乐播放器
+com.android.egg                                # Android 彩蛋
+com.android.printspooler                       # 打印后台
+com.android.dreams.web                         # 网页屏保
+
+# ══════════ B 类：疑似广告/推荐/统计/商店（默认注释，逐个确认）══════════
+# 命中 6 个。**每次只取消注释一个**，重启验证后再下一个。
+# com.yiui.advertise                           # [广告] v2.1
+# com.yiui.recommend                           # [推荐/开屏/弹窗] v1.3
+# com.konka.appstore                           # [商店/支付/会员] v3.2
+# com.konka.statistics                         # [统计/上报] v1.1
+# com.cloudtv.mediaplayer                      # [预装第三方内容应用] v2.0
+# com.sohu.sohuvideo                           # [预装第三方内容应用] v4.1
+
+# ══════════ C 类：厂商包 / 未分类（必须人工判断，绝不自动禁）══════════
+# 命中 1 个。这些包里往往就有设置页、桌面、对焦/梯形校正服务。
+# 判断方法：
+#   python agent.py --host <IP> --token <tok> exec "dumpsys package <包名> | head -40"
+#   python agent.py --host <IP> --token <tok> state      # 看当前前台 Activity 是谁
+# 标了 [launcher/home] 的就是桌面候选；标了 [settings] 的是设置页 —— 都别禁。
+# com.konka.otaunder                           # 厂商包 [更新] v1.0
+
+# ══════════ D 类：白名单（永远不要禁）══════════
+# 命中 12 个，列出保留原因，便于复核。
+# android                                      # 保留：Android 框架本体
+# com.android.settings                         # 保留：AOSP 核心（设置/SystemUI/包安装/文档/权限/蓝牙/Wi-Fi/网络/媒体）
+# com.android.systemui                         # 保留：AOSP 核心（设置/SystemUI/包安装/文档/权限/蓝牙/Wi-Fi/网络/媒体）
+# com.android.tv                               # 保留：AOSP 核心（设置/SystemUI/包安装/文档/权限/蓝牙/Wi-Fi/网络/媒体）
+# com.yiui.home                                # 保留：桌面/最近任务（原厂桌面要保留 enabled，靠 set-home-activity 或 HomeKeyService 接管）
+# com.yiui.settings                            # 保留：设置应用（投影仪的 Wi-Fi/画面/对焦/梯形校正入口，禁了就调不了机器）
+# com.konka.keystoneservice                    # 保留：投影仪光学/对焦/梯形校正/传感器（禁了画面会歪、糊、无法对焦）
+# com.konka.autofocus                          # 保留：投影仪光学/对焦/梯形校正/传感器（禁了画面会歪、糊、无法对焦）
+# com.konka.tvinput                            # 保留：HDMI/信源输入服务（禁了 HDMI 就没画面）
+# com.konka.factorytest                        # 保留：工厂/工程测试（不启动就不占资源，禁掉反而可能挡住工厂菜单这条 ADB 后路）
+# com.rockchip.update.service                  # 保留：固件更新/恢复（保留：万一要救砖）
+# com.rockchip.wifi                            # 保留：网络/无线/投屏（禁了断网或不能投屏）
+
+# ══════════ 我们自己的应用（已从清单排除，不参与任何禁用）══════════
+# com.c1pro.key                                # C1Pro Key（自研中枢） v1.0
+# com.fongmi.android.tv                        # FongMi/TV（点播播放器） v5.8.7
+# com.weekd.miracastreceiver                   # MiracastReceiver（投屏接收） v1.2.11

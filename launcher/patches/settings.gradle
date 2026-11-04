@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    // 原为 FAIL_ON_PROJECT_REPOS，与本机 ~/.gradle/init.gradle 注入的阿里云镜像冲突
+    // （报 "repository 'maven' was added by initialization script"）。
+    // 改 PREFER_SETTINGS：只用这里声明的仓库，同时把镜像搬进来加速（实测 40-490ms vs dl.google.com 数百秒）。
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://jitpack.io' }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "tvhome"
+include ':app'

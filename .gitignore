@@ -1,0 +1,23 @@
+﻿# 构建中间产物
+c1prokey/build/
+c1prokey/out/
+*.log
+__pycache__/
+*.pyc
+
+# 测试临时产物
+c1prokey/tests/shot.png
+c1prokey/tests/frames/
+c1prokey/tests/mock.out
+c1prokey/tests/mock.err
+
+# launcher 构建产物（APK 已单独放在 apk/ 下）
+launcher/app/build/
+.gradle/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini

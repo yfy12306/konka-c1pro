@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">C1Pro Key</string>
+    <string name="a11y_desc">C1Pro Key 辅助服务：用于自动确认系统弹窗（安装、投屏授权、USB 调试授权）、自动拨动被隐藏的 ADB 开关，以及在无 INJECT_EVENTS 权限时提供远程点击/滑动手势。</string>
+    <string name="btn_recon">重跑侦察</string>
+    <string name="btn_adb">开 ADB</string>
+    <string name="btn_svc">启动服务</string>
+    <string name="btn_screen">投屏授权</string>
+    <string name="btn_save">写回 U 盘</string>
+    <string name="btn_a11y">开辅助</string>
+</resources>

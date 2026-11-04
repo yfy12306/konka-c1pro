@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  事件类型收窄到窗口级：typeAllMask 会让每个 View 的每次变化都回调一次，
+  在 1GB RAM 的 RK3326 上足以拖慢整机 UI，而我们只关心"弹窗出现了"。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="200"
+    android:description="@string/a11y_desc"
+    android:settingsActivity="com.c1pro.key.MainActivity" />

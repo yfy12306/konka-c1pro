@@ -1,0 +1,149 @@
+[
+ {
+  "name": "暴風",
+  "api": "https://bfzyapi.com/api.php/provide/vod",
+  "ms": 1338,
+  "total": 170522,
+  "pagecount": 8527,
+  "classes": [],
+  "sample": [
+   "华灯起",
+   "百家讲坛",
+   "全民星攻略",
+   "食尚玩家",
+   "消失的艾普尔"
+  ],
+  "search_ok": true,
+  "search_hits": 20,
+  "search_sample": [
+   "复仇",
+   "复仇2008",
+   "复仇吧",
+   "复仇的火焰"
+  ],
+  "play_from": "bfzym3u8",
+  "play_url_head": "第1集$https://v.fengbao14.com/video/huadengqi/7b8cc2c89338/index.m3u8#第2集$https://v.fengbao1",
+  "has_m3u8": true,
+  "ok": true
+ },
+ {
+  "name": "非凡",
+  "api": "http://cj.ffzyapi.com/api.php/provide/vod",
+  "ms": 1151,
+  "total": 98934,
+  "pagecount": 4947,
+  "classes": [],
+  "sample": [
+   "巴斯×机械",
+   "为了你的母亲",
+   "花朵盛开",
+   "公司职员2026",
+   "天是红河岸"
+  ],
+  "search_ok": true,
+  "search_hits": 20,
+  "search_sample": [
+   "复仇双雄",
+   "复仇公主斯嘉丽",
+   "复仇1978",
+   "复仇俱乐部"
+  ],
+  "play_from": "feifan$$$ffm3u8",
+  "play_url_head": "第01集$https://svip.feifei-play.com/share/d29a8d2929a392319e84dcc21046ca9d#第02集$https://svip",
+  "has_m3u8": true,
+  "ok": true
+ },
+ {
+  "name": "量子",
+  "api": "https://cj.lziapi.com/api.php/provide/vod",
+  "ms": 2374,
+  "total": 162332,
+  "pagecount": 8117,
+  "classes": [],
+  "sample": [
+   "鉴定",
+   "男子汉的旅行法in台湾",
+   "男子汉的旅行法in美娜多",
+   "走马上任",
+   "当家爸爸的聚会2"
+  ],
+  "search_ok": true,
+  "search_hits": 20,
+  "search_sample": [
+   "复仇者联盟",
+   "复仇者联盟2：奥创纪元",
+   "复仇者联盟3：无限战争",
+   "复仇者联盟4：终局之战"
+  ],
+  "play_from": "liangzi$$$lzm3u8",
+  "play_url_head": "第01集$https://v.lzcdn27.com/share/c39795cb0bf6b6135138917091c41d6d#第02集$https://v.lzcdn27.c",
+  "has_m3u8": true,
+  "ok": true
+ },
+ {
+  "name": "海外看",
+  "api": "https://haiwaikan.com/api.php/provide/vod",
+  "err": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+ },
+ {
+  "name": "索尼",
+  "api": "https://suoniapi.com/api.php/provide/vod",
+  "err": "TimeoutError: The read operation timed out"
+ },
+ {
+  "name": "快帆",
+  "api": "https://api.kuaifan.tv/api.php/provide/vod",
+  "err": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "name": "光速",
+  "api": "https://api.guangsuapi.com/api.php/provide/vod",
+  "err": "TimeoutError: The read operation timed out"
+ },
+ {
+  "name": "紅牛",
+  "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out"
+ },
+ {
+  "name": "閃電",
+  "api": "https://sdzyapi.com/api.php/provide/vod",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out"
+ },
+ {
+  "name": "臥龍",
+  "api": "https://collect.wolongzyw.com/api.php/provide/vod",
+  "ms": 688,
+  "err": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "name": "快车",
+  "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
+  "err": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+ },
+ {
+  "name": "旺旺",
+  "api": "https://wwzy.tv/api.php/provide/vod",
+  "err": "URLError: <urlopen error timed out>"
+ },
+ {
+  "name": "天空",
+  "api": "https://api.tiankongapi.com/api.php/provide/vod",
+  "err": "URLError: <urlopen error timed out>"
+ },
+ {
+  "name": "八戒",
+  "api": "http://cj.bajiecaiji.com/inc/apijson_vod.php",
+  "err": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "name": "樱花",
+  "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out"
+ },
+ {
+  "name": "华为",
+  "api": "https://cj.hwzy.me/api.php/provide/vod",
+  "err": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+ }
+]

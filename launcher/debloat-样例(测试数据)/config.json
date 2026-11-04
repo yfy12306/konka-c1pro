@@ -1,0 +1,10 @@
+{
+  "dock_apps": [
+    "com.fongmi.android.tv",
+    "com.weekd.miracastreceiver",
+    "com.c1pro.key"
+  ],
+  "hidden_apps": [],
+  "columns": 4,
+  "wallpaper": false
+}

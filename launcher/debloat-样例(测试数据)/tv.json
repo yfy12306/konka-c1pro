@@ -1,0 +1,6 @@
+{
+  "tv": "Konka C1 Pro projector (RK3326, 32-bit, YIUI)",
+  "os": "Android 9",
+  "brand": "Konka",
+  "notes": "由 gen_debloat.py 从 C1Pro Key 的 packages.json 生成，**未经实机验证**。A 类 5 个（AOSP 通用无用包）可直接禁；B 类 6 个疑似广告/推荐/统计/商店，默认注释需逐个确认；C 类 1 个厂商包/未分类，必须人工判断（可能含设置页、桌面、对焦与梯形校正服务）；D 类 12 个白名单永不禁。全部用 pm disable-user，restore.sh 可还原。原厂桌面保持 enabled，靠 set-home-activity 或 HomeKeyService 接管；国产固件（参考 Redmi Projector Lite 的 CVTE ROM 记录）可能 force-stop 新桌面，那种情况才需要禁用原厂桌面。"
+}

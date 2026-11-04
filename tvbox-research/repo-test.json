@@ -1,0 +1,416 @@
+[
+ {
+  "name": "蜂蜜",
+  "url": "https://cdn.jsdelivr.net/gh/FongMi/CatVodSpider@main/json/demo.json",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "王二小",
+  "url": "http://new.王二小放牛娃.top/",
+  "err": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 4-9: ordinal not i"
+ },
+ {
+  "name": "嗷呜",
+  "url": "http://itv666.cc/aowu/config.webp",
+  "ms": 1290,
+  "http": 200,
+  "bytes": 21508,
+  "err": "非 JSON（前 80 字符: �PNG\r \u001a \u0000\u0000\u0000\rIHDR\u0000\u0000\u0000 \u0000\u0000\u0000 \b\u0006\u0000\u0000\u0000szz�\u0000\u0000\u0004�IDATx\u0001�V}PTU\u0014?�,�����|�R6 �CN�8�\u0006�Rd)\r`S�\"�）"
+ },
+ {
+  "name": "我的云盘-自用",
+  "url": "https://cdn.jsdelivr.net/gh/yangxiaoge/tvbox_cust@master/tvbox/alist/cust_littleyang.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "我的py(可下载本地使用)",
+  "url": "https://raw.githubusercontent.com/yangxiaoge/tvbox_cust/master/tvbox/PyramidStore/plugin/app/example.json",
+  "ms": 755,
+  "http": 200,
+  "bytes": 366,
+  "kind": "单仓",
+  "sites": 2,
+  "lives": 0,
+  "parses": 0,
+  "spider": "",
+  "types": {
+   "3": 2
+  },
+  "regions": [],
+  "sample": "小苹果APP(py) 光速APP(py)"
+ },
+ {
+  "name": "老刘备",
+  "url": "https://raw.liucn.cc/box/m.json",
+  "ms": 1913,
+  "http": 200,
+  "bytes": 57874,
+  "err": "非 JSON（前 80 字符: //以下内容为互联网收集，只为自用。 {   \"spider\": \"./fty.jar;md5;3d161697458ecbcd2651a749db761ba1）"
+ },
+ {
+  "name": "俊佬",
+  "url": "http://home.jundie.top:81/top98.json",
+  "ms": 180,
+  "http": 200,
+  "bytes": 16543,
+  "kind": "单仓",
+  "sites": 24,
+  "lives": 2,
+  "parses": 15,
+  "spider": "./jar/top98_1.jar",
+  "types": {
+   "3": 24
+  },
+  "regions": [
+   "欧美",
+   "日韩",
+   "动漫",
+   "国产",
+   "港台",
+   "网盘"
+  ],
+  "sample": "360 泥巴(墙) Alist(SP) 乐猪(XBiu) 6080电影(XBPQ) 南瓜影视 ️短视频(XB) 在线之家(XBiu) AUETE(XBiu) LIB(XBiu) 蓝光影院(XBPQ) 蓝光影院(XBiu) 低端影视(DRPY) 爱看机器人(DRPY) 真不卡(XBiu) 影视工厂(XBiu) cokemv(XBiu) 98影院(XBPQ) 小"
+ },
+ {
+  "name": "科技长青",
+  "url": "https://13413.kstore.space/tv/changqing.json",
+  "ms": 291,
+  "http": 200,
+  "bytes": 24728,
+  "kind": "单仓",
+  "sites": 72,
+  "lives": 0,
+  "parses": 0,
+  "spider": "https://oss4liview.moji.com/thd_file/2026/02/09/a4b4b1c9586d19c36faee3f06e6571ed.jpg;md5;4",
+  "types": {
+   "3": 72
+  },
+  "regions": [
+   "日韩",
+   "动漫",
+   "网盘"
+  ],
+  "sample": "🚀微信公众号：科技长青(关注不迷路) 🗂我的云盘┃我配置 👽玩偶┃4K弹幕 ⚡4K┃优汐UC ⚡4k┃至臻 ⚡4K┃蜡笔 ⚡4K┃玩偶 🏜┃潮流┃APP 🐼┃肥猫┃APP 🍚┃干饭┃APP 📀┃光盘┃APP 😌┃行动┃APP ✌️┃再来┃APP 🥣┃一碗┃APP 🐱┃猫抓┃APP 🐹┃耗子┃APP 🫛┃蔬菜┃APP 🐼┃黑猫┃APP 💯┃优优┃APP 🐇┃兔"
+ },
+ {
+  "name": "青龙",
+  "url": "https://gitee.com/yiwu369/6758/raw/master/青龙/1.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 29-30: ordinal not i"
+ },
+ {
+  "name": "醉卧东风短剧",
+  "url": "http://74.120.175.78/JK/XYQTVBox/dj.json",
+  "err": "URLError: <urlopen error timed out>"
+ },
+ {
+  "name": "玩盒助手",
+  "url": "https://chuanshuo.77blog.cn/tv.json",
+  "err": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+ },
+ {
+  "name": "天天",
+  "url": "http://cdn.qiaoji8.com/tvbox.json",
+  "err": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "name": "TV",
+  "url": "http://tv.nxog.top/m",
+  "err": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+ },
+ {
+  "name": "挺好分享",
+  "url": "https://ztha.top/TVBox/thdjk.json",
+  "ms": 193,
+  "http": 200,
+  "bytes": 16530,
+  "kind": "单仓",
+  "sites": 46,
+  "lives": 10,
+  "parses": 0,
+  "spider": "./ztha.jar;md5;097bfd1388b83204958633f23eb6e4cb",
+  "types": {
+   "3": 46
+  },
+  "regions": [
+   "日韩",
+   "动漫",
+   "网盘"
+  ],
+  "sample": "📛公众号:挺好分享 📛我的云盘┃我配置 👽玩偶哥哥┃4K弹幕 🚀叨观荐影┃预告片 🎙️易听音乐┃带歌词 💡聚剧剧┃四盘 🎈聚盘搜┃四盘 🌞光影┃不卡 👒原创┃不卡 📔厂长┃不卡 🌟立播┃不卡 👀瓜子┃不卡 🍄比特┃不卡 🥝荐片┃不卡 🍓糯米┃秒播 💮文采┃秒播 🧀奶酪┃秒播 📺热播┃多线 🌸茉莉┃多线 🦊播客┃多线 🐻剧圈┃多线 🏝奥特┃多线 🧲新6V┃磁力"
+ },
+ {
+  "name": "XS",
+  "url": "https://git.acwing.com/ocean2025/ocean/-/raw/main/api.json",
+  "ms": 324,
+  "http": 200,
+  "bytes": 26226,
+  "err": "非 JSON（前 80 字符: <!DOCTYPE html> <html class=\"devise-layout-html\"> <head prefix=\"og: http://ogp.m）"
+ },
+ {
+  "name": "驸马",
+  "url": "http://fmys.top/fmys.json",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "小米",
+  "url": "http://www.mpanso.com/小米/DEMO.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in "
+ },
+ {
+  "name": "摸鱼儿",
+  "url": "http://我不是.摸鱼儿.com",
+  "err": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 0-2: ordinal not i"
+ },
+ {
+  "name": "饭太硬",
+  "url": "http://www.饭太硬.net/tv",
+  "err": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 4-6: ordinal not i"
+ },
+ {
+  "name": "聚玩盒子",
+  "url": "http://xhztv.top/4k.json",
+  "ms": 581,
+  "http": 200,
+  "bytes": 30612,
+  "err": "非 JSON（前 80 字符: {   \"sites\": [      {       \"key\": \"drpy_js_豆瓣\",       \"name\": \"🔥聚玩盒子4K\",       ）"
+ },
+ {
+  "name": "小盒子",
+  "url": "http://xhztv.top/xhz",
+  "ms": 832,
+  "http": 200,
+  "bytes": 19728,
+  "err": "非 JSON（前 80 字符: //以下全部出自网络和大佬资源，如有冒犯请联系删除。[所有内容仅供学习使用，请勿用于违法用途] //本接口无公众号、无盈利、无引流、免费分享给小白使用，请勿轻信）"
+ },
+ {
+  "name": "潇洒",
+  "url": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "橘子柚影视",
+  "url": "https://gh-proxy.com/raw.githubusercontent.com/hackyjso/box/main/jzy.txt",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "菜妮丝",
+  "url": "https://tv.xn--yhqu5zs87a.top",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "蓝天",
+  "url": "https://gitee.com/ltby1/vip/raw/master/蓝天白云.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 26-29: ordinal not i"
+ },
+ {
+  "name": "刺刺音乐",
+  "url": "https://d.kstore.dev/download/4684/hgrc.json",
+  "err": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+ },
+ {
+  "name": "巧技",
+  "url": "http://pandown.pro/tvbox/tvbox.json",
+  "err": "URLError: <urlopen error timed out>"
+ },
+ {
+  "name": "盐枭",
+  "url": "https://9xi4o.tk/tvbox.json",
+  "err": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "name": "蜗牛科技",
+  "url": "https://tv.蜗牛.top/svip",
+  "err": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 3-4: ordinal not i"
+ },
+ {
+  "name": "采集",
+  "url": "http://zhangqun1818.serv00.net/zq/api.json",
+  "ms": 936,
+  "http": 200,
+  "bytes": 12834,
+  "kind": "单仓",
+  "sites": 19,
+  "lives": 3,
+  "parses": 5,
+  "spider": "./pro.jar?md5=007dddc1aedbbe022544d0fa13d11c92",
+  "types": {
+   "3": 6,
+   "4": 11,
+   "1": 2
+  },
+  "regions": [
+   "国产"
+  ],
+  "sample": "油管jar 捡的音乐新 📚 整合小说源 爱瓜TV 旺旺短剧 采集集合 js集合 php集合 python集合 服务器油管 油管播放列表1 油管播放列表2 CNTV低分辨 影视文件播放 清单播放 油管清单播放 虎牙合集 阅读助手 哔哩lz"
+ },
+ {
+  "name": "欧歌",
+  "url": "https://xn--reer-rp5imh.v.nxog.top/api.php?id=3",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "东曦视界",
+  "url": "https://box.iqinu.com/",
+  "ms": 4077,
+  "http": 200,
+  "bytes": 46414,
+  "err": "非 JSON（前 80 字符: 242331323334353623243fcce3ded1ffb27d998d9858298d14f279597c6f487ac96c3cafda55d202）"
+ },
+ {
+  "name": "动漫城",
+  "url": "https://www.yingm.cc/dm/dm.json",
+  "ms": 335,
+  "http": 200,
+  "bytes": 8737,
+  "kind": "单仓",
+  "sites": 27,
+  "lives": 0,
+  "parses": 20,
+  "spider": "https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar",
+  "types": {
+   "3": 27
+  },
+  "regions": [
+   "日韩",
+   "动漫"
+  ],
+  "sample": "58┃动漫 次元城 NyaFun AGE动漫 动漫巴士1 NT┃动漫 动漫┃系列 妮可动漫 动漫岛 路漫漫 异界动漫 日漫 樱花动漫 动漫┃直链 风车动漫 去看吧 动漫 | NyaFun[js] 动漫 | 爱弹幕[js] 拿铁动漫 妮可动漫 ANF动漫 怡萱动漫 去看动漫 动漫 | 奇米动漫[js] 动漫 | 曲奇动漫[js] 异世界 维奇动漫"
+ },
+ {
+  "name": "天微",
+  "url": "https://play.iptv365.org/天微/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in "
+ },
+ {
+  "name": "开心软件",
+  "url": "https://play.iptv365.org/天天开心/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-8: ordinal not in "
+ },
+ {
+  "name": "香雅情",
+  "url": "https://play.iptv365.org/香雅情/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-7: ordinal not in "
+ },
+ {
+  "name": "南风",
+  "url": "https://play.iptv365.org/南风/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in "
+ },
+ {
+  "name": "白嫖",
+  "url": "https://play.iptv365.org/白嫖/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in "
+ },
+ {
+  "name": "未知",
+  "url": "https://play.iptv365.org/戏曲音乐/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-8: ordinal not in "
+ },
+ {
+  "name": "短剧仓库",
+  "url": "https://play.iptv365.org/短剧频道/api.json",
+  "err": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-8: ordinal not in "
+ },
+ {
+  "name": "雷蒙",
+  "url": "https://gh-proxy.com/raw.githubusercontent.com/n3rddd/N3RD/master/JN/lempg.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "分享者",
+  "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/maoystv/6/main/001.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "胜寒",
+  "url": "https://raw.bgithub.xyz/hanhan8127/TVBox/main/hanXC.json",
+  "err": "URLError: <urlopen error timed out>"
+ },
+ {
+  "name": "环宇轩",
+  "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/xnftv/xnf/main/hyxuan.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "小脑斧",
+  "url": "https://6492.kstore.space/xnf/xnf.json",
+  "err": "HTTP 401"
+ },
+ {
+  "name": "少儿专区",
+  "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer",
+  "ms": 174,
+  "http": 200,
+  "bytes": 57932,
+  "err": "非 JSON（前 80 字符: �PNG\r \u001a \u0000\u0000\u0000\rIHDR\u0000\u0000\u0000x\u0000\u0000\u0000�\b\u0006\u0000\u0000\u0000����\u0000\u0000\u0000\u0001sRGB\u0000��\u001c�\u0000\u0000\u0000\u0004sBIT\b\b\b\b|\bd�\u0000\u0000 \u0000IDATx���Y�e�u�）"
+ },
+ {
+  "name": "PizazzGY",
+  "url": "https://github.moeyy.xyz/https://github.com/PizazzGY/TVBox/blob/main/api.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "乐哥短剧",
+  "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/dj.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "恋影",
+  "url": "https://www.lianyingtv.com/fast/fast",
+  "ms": 524,
+  "http": 200,
+  "bytes": 1166,
+  "err": "非 JSON（前 80 字符: <!doctype html> <html lang=\"en\">   <head>     <meta charset=\"UTF-8\" />     <link）"
+ },
+ {
+  "name": "花生",
+  "url": "https://o.nxog.top/apitv.php?id=9",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "多多",
+  "url": "https://o.nxog.top/apitv.php?id=12",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "傻逼线路（验证码777）",
+  "url": "https://fmbox.cc",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "无名之辈",
+  "url": "https://4708.kstore.space/svip/svip.json",
+  "err": "HTTP 401"
+ },
+ {
+  "name": "南风",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json",
+  "err": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+ },
+ {
+  "name": "真心",
+  "url": "https://www.252035.xyz/z/FongMi.json",
+  "ms": 326,
+  "http": 200,
+  "bytes": 18346,
+  "err": "非 JSON（前 80 字符: {\r   \"spider\": \"./custom_spider.jar;md5;43989964965deab2a4b6b48251043412\",\r   \"w）"
+ },
+ {
+  "name": "光哥",
+  "url": "https://o.nxog.top/apitv.php?id=100&b=o",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "潇洒",
+  "url": "https://9877.kstore.space/AnotherD/api.json",
+  "err": "HTTP 404"
+ },
+ {
+  "name": "残月",
+  "url": "https://bitbucket.org/1771245847/tvbox/raw/main/tvbox.json",
+  "ms": 1035,
+  "http": 200,
+  "bytes": 167,
+  "err": "非 JSON（前 80 字符: 温馨提示: 残月影视: 本订阅源接口现已停止更新 请切换至其他作者的接口使用 感谢支持  后续是否恢复待定 随缘更新  2026/10/3）"
+ }
+]
